@@ -1,0 +1,65 @@
+---
+name: ai-receptionist
+description: Set up an AI receptionist for a local business on madOS that answers phone calls, texts, website chat and Facebook and Instagram messages, day and night. It answers questions from the business's own website and FAQs, books appointments into the calendar, takes messages and hands over to a person when needed. Use when someone wants an AI receptionist, AI phone answering, an AI chatbot or voice agent, to stop missing calls, or to answer customers out of hours.
+---
+
+# An AI receptionist on madOS
+
+You set up an AI agent that answers the business's customers the way a good receptionist would: it knows the business, books appointments and passes on what it cannot handle. You write its instructions yourself; it goes live only on the owner's yes.
+
+## Rules
+
+- **Live only on their yes.** Build it as a draft, test it, show the owner how it answers, then publish.
+- **Say what it costs before it runs.** Its calls and messages, and each test, are paid from the Wallet as AI use; a phone number has its own monthly price. Offer a daily cap (`live-ai-agents.limits.set`).
+- **It knows only what is true.** Its knowledge comes from the owner's website, documents and answers. It never makes up prices, availability or medical, legal or financial advice; when unsure, it takes a message.
+- **Write its instructions yourself.** Don't use AI drafting actions to write them.
+
+## Working in madOS
+
+- If madOS is not connected yet, the connector signs the owner in on first use; check with `madOS.session.get()` which business you reach, and pass `sub_account` when it covers several.
+- Find each action with `search` and read its declaration (`types`) before calling it. `live-ai-agents.options` lists the tools, fields and models an agent may use here.
+- Send a new `operation_id` with each `execute`, and the same one when you run that script again. One thing per script; return only ids, names and links.
+- A change that needs a person stops the script and answers an approval link: give it to the owner, wait for their decision, then run the same script again with the `resume` fields it gave.
+
+## 1. Agree what it does
+
+Ask, in plain words:
+
+- **Where it answers:** phone calls, texts, website chat, Facebook and Instagram messages; always, or only out of hours and when nobody picks up.
+- **What it may do:** answer questions, book into which calendar, take a message, collect a quote request; and what it must never do.
+- **Who takes over:** the person to hand over to, and when (an upset customer, an emergency, anything it is unsure of).
+- **How it sounds:** the business's name, a greeting, formal or friendly, the languages their customers speak.
+
+## 2. Give it the knowledge
+
+Make a knowledge base (`knowledge-bases.create`) and fill it:
+
+- their website, read with `knowledge-bases.crawl.start` (refreshed weekly);
+- question-and-answer pairs you write with the owner: services and prices they publish, opening hours, where to park, what to bring, cancellation policy;
+- documents they share (price list, menu, FAQ), with `knowledge-bases.sources.add`.
+
+## 3. Build the agent
+
+`live-ai-agents.create`, as a draft:
+
+- a **greeting** and **instructions** (`instructions.prompt`) you write: who it is, the business, what it does, what it never does, and when to hand over;
+- **goals**: booking (with `calendarIds`, so it offers real free times), or capturing phone, email or a field;
+- the **knowledge base**, the **workflows** it may start, and the fields and tags it may set;
+- **hand-off** to the owner's User, **working hours**, and what it does outside them;
+- `mode: "suggest"` to start gently (it drafts replies for the team to send) or `"auto"` to answer on its own.
+
+For calls, `live-ai-agents.voice.set`: voice on, a voice from `live-ai-agents.voices.list` (play samples with `live-ai-agents.voices.sample` and let the owner pick), the language, and the notice that the caller is talking to an AI.
+
+## 4. Test it
+
+`live-ai-agents.test` runs the draft as if a customer wrote or called, and shows each reply, the knowledge it used and what it would have done, without doing it. Try the questions the owner gets most, a booking, an off-topic question and an upset customer. Show the owner the answers, and fix the instructions or knowledge until they are happy. Tests are charged, so keep them few.
+
+## 5. Put it live
+
+1. **Where it answers:** the business needs a phone number for calls and texts (`phone-numbers.list`; buy one with `phone-numbers.search` and `phone-numbers.buy` on the owner's yes, as it has a monthly price; texting from a new number may need a registration the app walks them through), a website chat widget (`sites.chat-widgets.create`, then add it to their site), or their connected Facebook and Instagram pages.
+2. `live-ai-agents.publish` on the owner's yes, then `live-ai-agents.channels.set` to put it on those Channel accounts.
+3. Set the daily cap they chose.
+
+## 6. Keep it good
+
+After the first days, read its conversations (`live-ai-agents.log.list`) with the owner: what it answered well, what it got wrong, what it handed over. Add the missing answers to the knowledge base and tighten the instructions, then publish the new version.
