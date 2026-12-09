@@ -30,9 +30,9 @@ Agree, in plain words: the **offer** (a free quote, a first-visit price, a seaso
 
 Read `ad-accounts.networks` first: it lists the networks this madOS connects, each one's rules for an ad (objectives, text lengths, least daily budget) and `closedToOutsideAgents`. Then `ad-accounts.list` for what is connected already.
 
-To connect, `ad-accounts.connect` with the network's name answers a sign-in link (it may ask for an approval first). The owner signs in to Facebook or Google there and picks the ad accounts; with the code it hands back, call `connect` again. Then pick where conversions go: `ad-accounts.datasets` lists the pixels or conversion actions, set with `ad-accounts.update`.
+To connect, `ad-accounts.connect` with the network's name answers a sign-in link (it may ask for an approval first). The owner signs in to Facebook or Google there and picks the ad accounts. Where the network's `signIn` is true, the sign-in hands its code back to madOS by itself; otherwise it shows a code: ask the owner for it and call `connect` again with it. Then pick where conversions go: `ad-accounts.datasets` lists the pixels or conversion actions, set with `ad-accounts.update`.
 
-**When a network is closed to you** (`closedToOutsideAgents`, which Google Ads is unless the business connected its own developer credentials): plan it and write everything here (campaign, ad groups, keywords, headlines, descriptions, budget), then give the owner a short click-by-click list to enter it in madOS's Ads page themselves. Leads and conversions still flow into madOS the same way.
+**When a network is closed to you** (`closedToOutsideAgents`, which Google Ads is unless the business connected its own developer credentials, or any call answering `closed_to_surface`): you cannot see or change that account. Stop there and hand the owner the finished plan, written out: campaign, ad groups, keywords, headlines, descriptions, budget and area, for them to enter in madOS's Ads page. You can still build everything around it here: the landing page and the follow-up workflow for its leads.
 
 ## 3. Build the campaign
 
