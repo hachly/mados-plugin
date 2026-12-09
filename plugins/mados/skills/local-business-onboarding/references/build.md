@@ -1,4 +1,6 @@
-# Building through Code Mode
+# Building
+
+With `execute`, follow this page as written. When each action is a tool of its own, the same rules hold: read a tool's schema before calling it, call one action at a time, pass `operation_id` on each change (the same one on a retry), and when a change answers an approval, call the same tool again with its `approval_id` once the owner has decided.
 
 ## Find the action
 

@@ -16,10 +16,10 @@ You plan the campaign with the owner, write the ads yourself, build them in madO
 
 ## Working in madOS
 
-- If madOS is not connected yet, the connector signs the owner in on first use; check with `madOS.session.get()` which business you reach, and pass `sub_account` when it covers several.
-- Find each action with `search` and read its declaration (`types`) before calling it.
-- Send a new `operation_id` with each `execute`, and the same one when you run that script again. One thing per script; return only ids, names and figures.
-- A change that needs a person stops the script and answers an approval link: give it to the owner, wait for their decision, then run the same script again with the `resume` fields it gave.
+- If madOS is not connected yet, the connector signs the owner in on first use; check with `session.get` which business you reach, and pass `sub_account` when it covers several.
+- madOS comes in one of two shapes. With `search` and `execute`, find each action with `search`, read its declaration (`types`), and run small scripts with `execute`. Otherwise each action is a tool of its own (`calendars.create` is `calendars_create`): read its schema and call it directly. An action this connection doesn't offer is done by the owner in the app: tell them where.
+- Send a new `operation_id` with each change (each `execute`, or each tool call that changes something), and the same one when you retry it, so nothing happens twice. Return or report only ids, names and links.
+- A change that needs a person stops and answers an approval link: give it to the owner, wait for their decision, then run the same script again with the `resume` fields it gave, or call the same tool again with the `approval_id`.
 - Money is in micros of the account's currency: 20 a day is `20_000_000`.
 
 ## 1. Plan with the owner

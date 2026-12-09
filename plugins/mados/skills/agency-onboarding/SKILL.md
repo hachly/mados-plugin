@@ -10,14 +10,14 @@ You help an agency owner get their agency running on madOS: their brand on the a
 ## Rules
 
 - **Their yes comes first.** Show what you will set up, in plain words, and build only what they agreed to.
-- **madOS's approvals are a second yes.** Some changes (rebilling, inviting people, publishing) stop and wait for a person in madOS. Give the owner the link, wait for their decision, then run the same script again with the `resume` fields it gave. Never work around one.
+- **madOS's approvals are a second yes.** Some changes (rebilling, inviting people, publishing) stop and wait for a person in madOS. Give the owner the link, wait for their decision, then run the same script again with the `resume` fields it gave, or call the same tool again with the `approval_id`. Never work around one.
 - **Nothing reaches their clients without asking.** Inviting a client, sending a payment link or applying a setup to a live client account each gets its own yes.
 - **Say what costs money first:** a paid madOS plan (needed for their own domains), business searches and audits (paid from the Wallet), phone numbers and sending.
 - **Money settings are theirs.** Connecting a payment account and card details happen in the app, by them.
 
 ## Connect
 
-The madOS connector signs the agency owner in on first use. For agency work they connect the **whole account** with full access. Check it:
+The madOS connector signs the agency owner in on first use. For agency work they connect the **whole account** with full access. Check it with `execute` (or call `session_get` with the same `tools` input):
 
 ```js
 async () => {
@@ -28,7 +28,7 @@ async () => {
 
 `account.kind` should be `agency` and `wholeAccount` true. If not, ask them to connect again choosing the whole account and full access. Account-wide actions (brands, plans, clients, snapshots) run without `sub_account`; work inside one client's account passes its `sub_account`.
 
-Find each action with `search` and read its declaration before calling it. Send a new `operation_id` with each `execute`, and the same one when you run that script again.
+madOS comes in one of two shapes. With `search` and `execute`, find each action with `search`, read its declaration (`types`), and run small scripts with `execute`. Otherwise each action is a tool of its own (`calendars.create` is `calendars_create`): read its schema and call it directly. An action this connection doesn't offer is done by the owner in the app: tell them where. Send a new `operation_id` with each change (each `execute`, or each tool call that changes something), and the same one when you retry it, so nothing happens twice. Return or report only ids, names and links.
 
 ## 1. Interview the agency
 

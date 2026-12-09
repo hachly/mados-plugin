@@ -4,7 +4,7 @@ This is how a website, landing page or funnel is written. You write it yourself,
 
 ## What a madOS site is
 
-A Site is a small code project. Read the description of `sites.files.write` with `search` for the exact rules; in short:
+A Site is a small code project. Read the description of `sites.files.write` for the exact rules; in short:
 
 - `styles.json`: design tokens, CSS and fonts. Put `@import "tailwindcss";` in its CSS to use Tailwind classes. A font's address is a font file: a plain `https://` address with no `@` or `;` in it, or a file under `/assets/`.
 - `components/<Name>.jsx`: React components, each the default export, importing only React, the project's other components and the packages that description lists.
@@ -16,7 +16,7 @@ A Site is a small code project. Read the description of `sites.files.write` with
 1. **Agree the pages and words** with the owner: usually a home page with what they do, where and how to book or ask for a quote, and a few services. Use their real details; never invent reviews, prices, awards or photos.
 2. **Create the project** (`sites.projects.create`, type `website` or `funnel`, starting blank or from a template that fits), then read its files (`sites.files.read`) to see the page ids, the shape of each file and the `version`.
 3. **Write the files locally** in a folder (`site/`), in that shape. Link the form or quiz you built by its `url`, and the booking page by the app's address followed by the Calendar's `link`.
-4. **Upload them** with one `execute` that carries the files' text and passes `expectedVersion`:
+4. **Upload them** with `sites.files.write`, carrying the files' text and passing `expectedVersion` (in a script, or as a direct call with the same input):
 
    ```js
    async () => {

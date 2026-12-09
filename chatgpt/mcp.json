@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "mados": {
+      "type": "streamable-http",
+      "url": "https://mcp.mados.ai/?tools=chatgpt",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.mados.ai/oauth/v2/authorize",
+            "tokenUrl": "https://mcp.mados.ai/oauth/v2/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}
