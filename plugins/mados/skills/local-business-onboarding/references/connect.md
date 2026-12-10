@@ -1,6 +1,6 @@
 # Connecting madOS
 
-This plugin brings the madOS connector with it (at `mcp.mados.ai`). The first time a madOS tool is used, the owner signs in:
+This plugin brings the madOS connector with it. The first time a madOS tool is used, the owner signs in:
 
 1. They enter their workspace address: the address of the app they sign in to (an agency's own address works too).
 2. They sign in there with their own madOS sign-in.

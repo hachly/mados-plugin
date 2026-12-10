@@ -36,7 +36,7 @@ Two or three questions at a time:
 
 - **Who they serve:** their niche (dentists, roofers, salons...) and where, how many clients they have now, and on what platform.
 - **What they sell:** done-for-you marketing, software only, or both; their prices (monthly, setup fee, trial) and what each package includes.
-- **Their brand:** the name clients will see, logo, colours, and the domain they want the app on (such as `app.theiragency.com`).
+- **Their brand:** the name clients will see, logo, colours, and the domain they want the app on (a subdomain of their own, such as app on their agency's domain).
 - **Usage:** whether clients pay for their own texts, calls, email and AI, and with what markup.
 - **Team:** who works on client accounts.
 

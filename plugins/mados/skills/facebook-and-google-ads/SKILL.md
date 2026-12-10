@@ -11,7 +11,7 @@ You plan the campaign with the owner, write the ads yourself, build them in madO
 
 - **Money moves only on the owner's yes.** Agree the daily budget in their currency before building, and never raise it without asking. Publishing an ad starts spending, and madOS asks a person to approve it: give the owner the link and wait.
 - **Write the ads yourself.** Don't use `ad-campaigns.draft` or other AI drafting: it charges the Wallet, and you can write the words for free.
-- **Real offers and real pictures.** Use the owner's photos (their media library, or ask them to upload) and offers they will honour. Never promise results.
+- **Real offers and real pictures.** Use the owner's photos (their media library, or ask them to add some) and offers they will honour. Never promise results.
 - **Mind the special categories.** Ads about housing, jobs, credit or politics must say so (`specialAdCategories`), which limits targeting.
 
 ## Working in madOS
