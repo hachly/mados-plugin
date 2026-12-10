@@ -8,12 +8,12 @@ Use `search` before every new kind of thing. Return little: names and titles fir
 
 ```js
 async (catalogue) => catalogue
-  .filter((t) => /calendar/i.test(t.name + " " + t.title))
-  .map((t) => ({ call: t.call, kind: t.kind, needsApproval: t.needsApproval, title: t.title }))
+  .filter(({ name, title }) => (name + " " + title).toLowerCase().includes("calendar"))
+  .map(({ call, kind, needsApproval, title }) => ({ call, kind, needsApproval, title }))
 ```
 
 ```js
-async (catalogue) => catalogue.find((t) => t.name === "calendars.create").types
+async (catalogue) => catalogue.find(({ name }) => name === "calendars.create").types
 ```
 
 A few things worth knowing:
@@ -31,7 +31,7 @@ A few things worth knowing:
 ```js
 async () => {
   const day = (d) => ({ day: d, windows: [{ opens: "07:00", closes: "18:00" }] });
-  const calendar = await madOS.calendars.create({
+  const { id, name, link } = await madOS.calendars.create({
     name: "Free quote visit",
     timeZone: "America/Denver",
     durationMinutes: 45,
@@ -39,7 +39,7 @@ async () => {
     assignment: { mode: "one", userIds: ["<the owner's User id>"] },
     hours: { timeZone: "America/Denver", weekly: ["mon", "tue", "wed", "thu", "fri"].map(day) },
   });
-  return { id: calendar.id, name: calendar.name, link: calendar.link };
+  return { id, name, link };
 }
 ```
 

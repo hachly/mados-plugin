@@ -6,7 +6,7 @@ This plugin brings the madOS connector with it. The first time a madOS tool is u
 2. They sign in there with their own madOS sign-in.
 3. They choose **which business** (Sub-account) you may work in, **what you may do** (read and draft only, or full access; building needs full access) and **a spending cap**, which you can suggest keeping small, since setup itself costs nothing.
 
-If the connector is not signed in yet, the owner connects madOS where their assistant keeps its apps or connectors (in Claude Code, `/mcp`, then `mados`). A self-hosted madOS uses its own address followed by `/mcp` instead.
+If the connector is not signed in yet, the owner connects madOS where their assistant keeps its apps or connectors.
 
 ## Check it
 
@@ -19,7 +19,7 @@ async () => {
 }
 ```
 
-Without `execute`, call `session_get` with the same `tools` input. `business` lists the Sub-accounts you reach, `access` says full or read and draft, and `may` lists which of the named actions you may call. If it covers several businesses, ask which one, and pass `sub_account` (its id or exact name) on every `execute`. Keep `me.id`: it is the owner's User id, for Calendars and Tasks. If you can't change things, or a change answers `forbidden`, say so plainly and ask the owner to connect again with full access; don't try another way round.
+Without `execute`, call `session_get` with the same `tools` input. `business` lists the Sub-accounts you reach, `access` says full or read and draft, and `may` lists which of the named actions you may call. If it covers several businesses, ask which one, and pass `sub_account` (its id or exact name) on every `execute`. Keep the `id` in `me`: it is the owner's User id, for Calendars and Tasks. If you can't change things, or a change answers `forbidden`, say so plainly and ask the owner to connect again with full access; don't try another way round.
 
 ## The two shapes
 

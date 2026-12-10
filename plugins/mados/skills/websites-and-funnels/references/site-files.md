@@ -6,7 +6,7 @@ This is how a website, landing page or funnel is written. You write it yourself,
 
 A Site is a small code project. Read the description of `sites.files.write` for the exact rules; in short:
 
-- `styles.json`: design tokens, CSS and fonts. Put `@import "tailwindcss";` in its CSS to use Tailwind classes. A font's address is a font file: a plain `https://` address with no `@` or `;` in it, or a file under `/assets/`.
+- `styles.json`: design tokens, CSS and fonts. Put `@import "tailwindcss";` in its CSS to use Tailwind classes. A font's address is a font file: a plain secure (https) address with no `@` or `;` in it, or a file under `/assets/`.
 - `components/<Name>.jsx`: React components, each the default export, importing only React, the project's other components and the packages that description lists.
 - `pages/<page id>.json`: each page, `{ format: 1, kind: "web", seo, body }`, whose body places components, your own as `{ type: "custom/<Name>", props }`.
 - `assets/<path>`: pictures and other files, as base64.
