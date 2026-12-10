@@ -27,6 +27,10 @@ Then ask: "Help me grow my business with madOS" or "Set up my agency on madOS".
 
 The plugin connects to madOS at `https://mcp.mados.ai`. The first time, you enter your workspace address, sign in, and choose which business Claude may work in, what it may do and how much it may spend. If you run madOS yourself, use your own address followed by `/mcp`.
 
+## Calls and recordings
+
+An AI receptionist can answer and place phone calls, and calls can be recorded or transcribed. Each business sets the notice its AI agent opens calls with (that callers are talking to an AI) and its recording notice. Whether callers must be told, and how, depends on where the business and its callers are; the business is responsible for it, and Claude asks the owner to confirm this before turning on calls, recording or transcripts.
+
 No madOS account yet? Start at [mados.ai](https://mados.ai).
 
 ## License

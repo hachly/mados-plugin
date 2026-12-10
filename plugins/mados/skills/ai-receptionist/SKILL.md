@@ -48,7 +48,7 @@ Make a knowledge base (`knowledge-bases.create`) and fill it:
 - **hand-off** to the owner's User, **working hours**, and what it does outside them;
 - `mode: "suggest"` to start gently (it drafts replies for the team to send) or `"auto"` to answer on its own.
 
-For calls, `live-ai-agents.voice.set`: voice on, a voice from `live-ai-agents.voices.list` (play samples with `live-ai-agents.voices.sample` and let the owner pick), the language, and the notice that the caller is talking to an AI.
+For calls, `live-ai-agents.voice.set`: voice on, a voice from `live-ai-agents.voices.list` (play samples with `live-ai-agents.voices.sample` and let the owner pick), the language, the notice that the caller is talking to an AI, and, if calls are recorded or transcribed, the recording notice. Both notices are the business's to set: before turning on calls, recording or transcripts, tell the owner that telling callers an AI is speaking and that the call is recorded is their responsibility under the laws where they and their callers are, and have them confirm it.
 
 ## 4. Test it
 
