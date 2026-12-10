@@ -8,7 +8,7 @@ Before your first question, collect what you already know:
 
 - your memory of this person and your past chats with them, and any files they have shared;
 - their current website, if you know it and can read it;
-- madOS itself, read only: `session.get`, the business's settings, and what exists already (pipelines, calendars, workflows, forms and sites, and how many Contacts there are).
+- madOS itself, read only: `session_get`, the business's settings, and what exists already (pipelines, calendars, workflows, forms and sites, and how many Contacts there are).
 
 Then show it back in a few lines ("Here is what I know about Juniper Plumbing: ...") and ask the owner to correct or add to it.
 

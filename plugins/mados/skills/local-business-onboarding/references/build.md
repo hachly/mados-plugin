@@ -7,9 +7,8 @@ With `execute`, follow this page as written. When each action is a tool of its o
 Use `search` before every new kind of thing. Return little: names and titles first, then the declaration (`types`) of the one or two you will call. A long answer is cut.
 
 ```js
-async (catalogue) => catalogue
-  .filter(({ name, title }) => (name + " " + title).toLowerCase().includes("calendar"))
-  .map(({ call, kind, needsApproval, title }) => ({ call, kind, needsApproval, title }))
+async (catalogue) => catalogue.flatMap(({ name, title, call, kind, needsApproval }) =>
+  (name + " " + title).toLowerCase().includes("calendar") ? [{ call, kind, needsApproval, title }] : [])
 ```
 
 ```js
@@ -22,8 +21,8 @@ A few things worth knowing:
 - Many kinds of thing are drafts until published (workflows, forms, sites). Publishing is what goes live, so it gets its own yes from the owner.
 - Look at what exists before you make something (`list` actions), so you don't build a second one.
 - Don't use actions that draft or generate with AI: they charge the owner's Wallet, and you can write the words yourself.
-- Emails and texts that workflows send are paid from the Wallet, and an empty Wallet blocks them. `wallet.get` says where the balance is; tell the owner before the plan relies on sending.
-- A Calendar offers times when it has someone to book and hours: give it the owner's User id and their opening hours, then check `calendars.slots.list`. Its booking page is the app's address followed by the Calendar's `link`.
+- Emails and texts that workflows send are paid from the Wallet, and an empty Wallet blocks them. `wallet_get` says where the balance is; tell the owner before the plan relies on sending.
+- A Calendar offers times when it has someone to book and hours: give it the owner's User id and their opening hours, then check `calendars_slots_list`. Its booking page is the app's address followed by the Calendar's `link`.
 - A workflow Task "for the owner" goes to the Record's owner, and a Contact made by a form has none: name the User instead.
 
 ## One script per thing
@@ -37,7 +36,7 @@ async () => {
     durationMinutes: 45,
     bufferAfterMinutes: 30,
     assignment: { mode: "one", userIds: ["<the owner's User id>"] },
-    hours: { timeZone: "America/Denver", weekly: ["mon", "tue", "wed", "thu", "fri"].map(day) },
+    hours: { timeZone: "America/Denver", weekly: [day("mon"), day("tue"), day("wed"), day("thu"), day("fri")] },
   });
   return { id, name, link };
 }
@@ -62,4 +61,4 @@ A change that needs a person (publishing a workflow is one) stops the script the
 
 Read it back (a `get` or `list`), then tell the owner what was made, where it is in the app, and anything it still needs from them.
 
-Once a workflow is live, offer to try it (the owner fills in their own form, say) and read its step log (`workflows.logs.list`): each step it skipped says why, such as a message the Wallet could not pay for.
+Once a workflow is live, offer to try it (the owner fills in their own form, say) and read its step log (`workflows_logs_list`): each step it skipped says why, such as a message the Wallet could not pay for.
