@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mados",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Grow a local business or run a marketing agency with madOS: booking pages, follow-ups, review requests, websites, funnels and quizzes, Facebook ads and an AI receptionist, set up for you.",
   "author": { "name": "Hachly Limited", "url": "https://mados.ai" },
   "homepage": "https://mados.ai",
@@ -16,7 +16,7 @@
         "shortDescription": "Grow your local business",
         "longDescription": "madOS is the all-in-one platform for local businesses and the agencies that serve them: CRM, inbox, booking pages, automations, reviews, websites and funnels, ads and AI agents. With this plugin, ChatGPT works in your madOS for you.\n\nFor business owners: tell ChatGPT about your business and it suggests what will bring in more customers, then sets it up on your yes - booking pages, appointment reminders, missed-call text back, quote follow-ups and review requests, a website, landing page, funnel or quiz with every lead followed up, Facebook and Instagram ads with lead forms that land in your CRM, and an AI receptionist that answers calls, texts and chat and books appointments. Everyday work too: find a contact, catch up on a conversation, book or move an appointment, update a deal.\n\nFor agencies: put your brand on the app, build a ready-made setup for your niche, add client accounts from it, and onboard each client's business.\n\nYou choose which business ChatGPT may work in and whether it may only read or also make changes. Publishing and sending can wait for a person's approval in madOS, and every change is recorded in the activity log. Payments are handled in the madOS app.",
         "developerName": "Hachly Limited",
-        "category": "Productivity",
+        "category": "Business & Operations",
         "capabilities": ["Read", "Write"],
         "websiteURL": "https://mados.ai",
         "supportURL": "https://mados.ai",
